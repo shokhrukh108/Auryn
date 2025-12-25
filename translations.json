@@ -1,0 +1,362 @@
+{
+  "en": {
+    "nav": {
+      "home": "Home",
+      "features": "Features",
+      "about": "About",
+      "contact": "Contact",
+      "getStarted": "Get Started"
+    },
+    "hero": {
+      "title": "Voice-Controlled AI That Automates Your Digital Workflow",
+      "description": "AURYN is an intelligent automation agent that listens to your commands, understands your intent, and autonomously executes browser workflows — no scripts, no APIs, no manual setup required.",
+      "scheduleDemo": "Schedule Demo",
+      "readPitch": "Read Pitch Deck"
+    },
+    "problem": {
+      "title": "The Problem We Solve",
+      "list": [
+        "Teams waste 15+ hours per week on repetitive browser-based tasks",
+        "Manual workflows are error-prone and slow, costing businesses millions annually",
+        "Current RPA solutions require IT setup, training, and ongoing maintenance"
+      ],
+      "stat1Value": "$1.2 Trillion",
+      "stat1Label": "wasted annually on automatable tasks",
+      "stat2Value": "40%",
+      "stat2Label": "of workplace tasks can be automated today"
+    },
+    "solution": {
+      "title": "Meet AURYN",
+      "benefits": [
+        "Listen to voice commands in natural language",
+        "Understand complex workflows and edge cases",
+        "Execute browser tasks autonomously without human intervention",
+        "Learn from interactions to improve over time",
+        "Secure, local-first, enterprise-ready",
+        "No APIs, no scripts, no IT involvement needed"
+      ]
+    },
+    "techStack": {
+      "title": "The Tech Stack",
+      "cards": [
+        {
+          "title": "AI Core",
+          "desc": "Mistral 7B / Phi-3 for lightweight, on-device reasoning and dialogue"
+        },
+        {
+          "title": "Voice Interface",
+          "desc": "Coqui TTS/STT for real-time multilingual speech interaction"
+        },
+        {
+          "title": "Vision & DOM",
+          "desc": "Browser DOM parsing + OCR for intelligent element recognition"
+        },
+        {
+          "title": "Automation Engine",
+          "desc": "Playwright for precise browser control and workflow execution"
+        },
+        {
+          "title": "Memory System",
+          "desc": "ChromaDB + SQLite for episodic and semantic memory storage"
+        },
+        {
+          "title": "Knowledge Base",
+          "desc": "RAG-powered retrieval for contextual, domain-specific responses"
+        },
+        {
+          "title": "Cloud Integration",
+          "desc": "Lightweight cloud reasoning layer for scalability"
+        },
+        {
+          "title": "Security",
+          "desc": "End-to-end encryption, local-first architecture, zero data exposure"
+        }
+      ]
+    },
+    "capabilities": {
+      "title": "Key Capabilities",
+      "cards": [
+        {
+          "title": "Intelligent Task Planning",
+          "desc": "Decomposes complex commands into multi-step workflows. Understands dependencies, validates state changes, and adapts in real-time."
+        },
+        {
+          "title": "Behavioral Learning",
+          "desc": "Observes how users interact with platforms. Learns UI patterns, workflow sequences, and business logic without explicit programming."
+        },
+        {
+          "title": "Multi-Language Support",
+          "desc": "Native support for English and Russian. Automatically detects user language and responds accordingly."
+        },
+        {
+          "title": "Near-Zero Latency",
+          "desc": "Local-first architecture ensures sub-second response times. Perfect for real-time customer interactions and time-critical processes."
+        },
+        {
+          "title": "Self-Healing Workflows",
+          "desc": "Automatically adapts when UI changes. Recognizes structural fingerprints and recovers from failed steps intelligently."
+        },
+        {
+          "title": "Analytics & Insights",
+          "desc": "Tracks task success rates, user preferences, and platform patterns. Provides actionable insights for continuous improvement."
+        }
+      ]
+    },
+    "market": {
+      "title": "Market Opportunity",
+      "description": "The AI automation market is exploding. Enterprises are desperate for intelligent, API-free automation that learns and adapts.",
+      "tam": "<strong>Total Addressable Market (TAM):</strong> $200B+ (global process automation + AI labor market)",
+      "focusAreas": [
+        "Customer Support: $50B market (scale from chatbots to full automation)",
+        "Logistics & Dispatch: $30B market (automate booking, tracking, coordination)",
+        "Enterprise Workflows: $100B+ market (HR, finance, procurement automation)"
+      ]
+    },
+    "business": {
+      "title": "Business Model & Revenue Streams",
+      "cards": [
+        {
+          "title": "SaaS Subscription",
+          "price": "$250–$1,000/month",
+          "desc": "per organization based on automation volume and priority support. Tiered plans for SMBs → Enterprise. (Adjusted for Central Asian market purchasing power)"
+        },
+        {
+          "title": "AI Operator-as-a-Service",
+          "price": "$2,000–$25,000/month",
+          "desc": "for dedicated agents managing specific business processes. Pay per workflow executed. (Regional pricing)"
+        },
+        {
+          "title": "Enterprise Licensing",
+          "price": "Custom pricing",
+          "desc": "for on-premise deployment, white-label integration, and custom industry solutions."
+        }
+      ]
+    },
+    "roadmap": {
+      "title": "Product Roadmap",
+      "stages": [
+        {
+          "quarter": "Q1 2025",
+          "title": "MVP Launch",
+          "desc": "Browser-only agent with voice control. Support for customer support workflows. Central Asian beta rollout."
+        },
+        {
+          "quarter": "Q2 2025",
+          "title": "Multi-Platform",
+          "desc": "Desktop automation (PyAutoGUI). Logistics workflow templates. Launch in Kazakhstan & Uzbekistan."
+        },
+        {
+          "quarter": "Q3 2025",
+          "title": "Enterprise Ready",
+          "desc": "On-premise deployment. Custom integrations. Advanced analytics."
+        },
+        {
+          "quarter": "Q4 2025+",
+          "title": "Universal Automation",
+          "desc": "Marketplace of pre-built workflows. Industry-specific agents. API ecosystem."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to Transform Your Workflows?",
+      "subtitle": "AURYN brings voice-controlled automation to Central Asia. No complexity. No setup. Pure automation.",
+      "button1": "Schedule Investment Call",
+      "button2": "Join Beta Program"
+    },
+    "footer": {
+      "copyright": "© 2025 AURYN. All rights reserved.",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "contact": "Contact"
+    },
+    "features": {
+      "pageTitle": "Features",
+      "subtitle": "Powerful capabilities for intelligent automation"
+    },
+    "about": {
+      "pageTitle": "About AURYN",
+      "description1": "AURYN is building the future of autonomous digital work. We're creating AI agents that understand human intent, learn from interactions, and execute complex workflows without human intervention.",
+      "description2": "Founded with Central Asia in mind, we understand the unique challenges and opportunities of emerging markets. Our mission is to democratize automation and make advanced AI accessible to businesses of all sizes."
+    }
+  },
+  "ru": {
+    "nav": {
+      "home": "Главная",
+      "features": "Возможности",
+      "about": "О нас",
+      "contact": "Контакты",
+      "getStarted": "Начать"
+    },
+    "hero": {
+      "title": "Голосовой ИИ, который автоматизирует ваши цифровые рабочие процессы",
+      "description": "AURYN — это интеллектуальный агент автоматизации, который слушает ваши команды, понимает вашу цель и автономно выполняет рабочие процессы браузера — без скриптов, без API, без необходимости настройки.",
+      "scheduleDemo": "Запланировать демо",
+      "readPitch": "Прочитать презентацию"
+    },
+    "problem": {
+      "title": "Проблема, которую мы решаем",
+      "list": [
+        "Команды теряют 15+ часов в неделю на повторяющиеся задачи в браузере",
+        "Ручные рабочие процессы подвержены ошибкам и медленны, обходясь компаниям в миллионы ежегодно",
+        "Текущие решения RPA требуют настройки IT, обучения и постоянного обслуживания"
+      ],
+      "stat1Value": "$1,2 триллиона",
+      "stat1Label": "теряется ежегодно на автоматизируемые задачи",
+      "stat2Value": "40%",
+      "stat2Label": "задач на рабочем месте можно автоматизировать сегодня"
+    },
+    "solution": {
+      "title": "Встречайте AURYN",
+      "benefits": [
+        "Слушайте голосовые команды на естественном языке",
+        "Поймите сложные рабочие процессы и граничные случаи",
+        "Выполняйте задачи браузера автономно без вмешательства человека",
+        "Учитесь на взаимодействиях, чтобы улучшать",
+        "Защищено, локально-первое, готово к использованию на предприятии",
+        "Нет API, нет скриптов, не требуется участие IT"
+      ]
+    },
+    "techStack": {
+      "title": "Технический стек",
+      "cards": [
+        {
+          "title": "ИИ ядро",
+          "desc": "Mistral 7B / Phi-3 для легкого локального рассуждения и диалога"
+        },
+        {
+          "title": "Голосовой интерфейс",
+          "desc": "Coqui TTS/STT для взаимодействия в реальном времени на нескольких языках"
+        },
+        {
+          "title": "Видение и DOM",
+          "desc": "Анализ DOM браузера + OCR для интеллектуального распознавания элементов"
+        },
+        {
+          "title": "Механизм автоматизации",
+          "desc": "Playwright для точного управления браузером и выполнения рабочих процессов"
+        },
+        {
+          "title": "Система памяти",
+          "desc": "ChromaDB + SQLite для хранения эпизодической и семантической памяти"
+        },
+        {
+          "title": "База знаний",
+          "desc": "Поиск на основе RAG для контекстных, ориентированных на домен ответов"
+        },
+        {
+          "title": "Облачная интеграция",
+          "desc": "Легкий слой облачного рассуждения для масштабируемости"
+        },
+        {
+          "title": "Безопасность",
+          "desc": "Сквозное шифрование, локально-первая архитектура, нулевое разоблачение данных"
+        }
+      ]
+    },
+    "capabilities": {
+      "title": "Ключевые возможности",
+      "cards": [
+        {
+          "title": "Интеллектуальное планирование задач",
+          "desc": "Разбивает сложные команды на многошаговые рабочие процессы. Понимает зависимости, проверяет изменения состояния и адаптируется в реальном времени."
+        },
+        {
+          "title": "Обучение поведению",
+          "desc": "Наблюдает, как пользователи взаимодействуют с платформами. Изучает шаблоны пользовательского интерфейса, последовательности рабочих процессов и деловую логику без явного программирования."
+        },
+        {
+          "title": "Поддержка нескольких языков",
+          "desc": "Встроенная поддержка английского и русского. Автоматически определяет язык пользователя и отвечает соответственно."
+        },
+        {
+          "title": "Минимальная задержка",
+          "desc": "Локально-первая архитектура обеспечивает время отклика менее одной секунды. Идеально для взаимодействия с клиентами в реальном времени и критичных по времени процессов."
+        },
+        {
+          "title": "Самовосстанавливающиеся рабочие процессы",
+          "desc": "Автоматически адаптируется при изменении пользовательского интерфейса. Распознает структурные отпечатки и разумно восстанавливается после ошибок."
+        },
+        {
+          "title": "Аналитика и наблюдение",
+          "desc": "Отслеживает показатели успеха задач, предпочтения пользователей и шаблоны платформы. Предоставляет действенные рекомендации для непрерывного совершенствования."
+        }
+      ]
+    },
+    "market": {
+      "title": "Рыночная возможность",
+      "description": "Рынок автоматизации ИИ взрывается. Предприятия отчаянно нуждаются в интеллектуальной, независимой от API автоматизации, которая учится и адаптируется.",
+      "tam": "<strong>Общий адресуемый рынок (TAM):</strong> $200 млрд+ (глобальный рынок автоматизации процессов + рынок труда ИИ)",
+      "focusAreas": [
+        "Обслуживание клиентов: рынок в 50 млрд долларов (масштабирование от чатботов до полной автоматизации)",
+        "Логистика и диспетчеризация: рынок в 30 млрд долларов (автоматизировать бронирование, отслеживание, координацию)",
+        "Корпоративные рабочие процессы: рынок $100 млрд+ (автоматизация кадров, финансов, закупок)"
+      ]
+    },
+    "business": {
+      "title": "Бизнес-модель и потоки доходов",
+      "cards": [
+        {
+          "title": "SaaS подписка",
+          "price": "250–500$/мес",
+          "desc": "для организации на основе объема автоматизации и приоритетной поддержки. Многоуровневые планы для малых и средних предприятий → Предприятия. (Адаптировано под рынок Центральной Азии)"
+        },
+        {
+          "title": "ИИ оператор как услуга",
+          "price": "1000–12000$/мес",
+          "desc": "за выделенные агенты, управляющие конкретными бизнес-процессами. Оплата за выполненный рабочий процесс. (Региональная тарификация)"
+        },
+        {
+          "title": "Лицензирование для предприятия",
+          "price": "Пользовательское ценообразование",
+          "desc": "для локального развертывания, интеграции white-label и пользовательских решений для отрасли."
+        }
+      ]
+    },
+    "roadmap": {
+      "title": "Дорожная карта продукта",
+      "stages": [
+        {
+          "quarter": "Q1 2025",
+          "title": "Запуск MVP",
+          "desc": "Агент только для браузера с голосовым управлением. Поддержка рабочих процессов поддержки клиентов. Бета-развертывание в Центральной Азии."
+        },
+        {
+          "quarter": "Q2 2025",
+          "title": "Мультиплатформенность",
+          "desc": "Автоматизация рабочего стола (PyAutoGUI). Шаблоны рабочих процессов логистики. Запуск в Казахстане и Узбекистане."
+        },
+        {
+          "quarter": "Q3 2025",
+          "title": "Готово к использованию на предприятии",
+          "desc": "Локальное развертывание. Пользовательские интеграции. Расширенная аналитика."
+        },
+        {
+          "quarter": "Q4 2025+",
+          "title": "Универсальная автоматизация",
+          "desc": "Маркетплейс готовых рабочих процессов. Специализированные агенты. Экосистема API."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Готовы преобразовать свои рабочие процессы?",
+      "subtitle": "AURYN привносит голосовую автоматизацию. Без сложности. Без настройки. Чистая автоматизация.",
+      "button1": "Запланировать инвестиционный звонок",
+      "button2": "Присоединиться к бета-программе"
+    },
+    "footer": {
+      "copyright": "© 2025 AURYN. Все права защищены.",
+      "privacy": "Политика конфиденциальности",
+      "terms": "Условия использования",
+      "contact": "Контакт"
+    },
+    "features": {
+      "pageTitle": "Возможности",
+      "subtitle": "Мощные возможности для интеллектуальной автоматизации"
+    },
+    "about": {
+      "pageTitle": "О AURYN",
+      "description1": "AURYN создает будущее автономной цифровой работы. Мы создаем ИИ-агентов, которые понимают намерения людей, учатся на взаимодействиях и выполняют сложные рабочие процессы без вмешательства человека.",
+      "description2": "Основанная с учетом Центральной Азии, мы понимаем уникальные вызовы и возможности развивающихся рынков. Наша миссия — демократизировать автоматизацию и сделать передовой искусственный интеллект доступным для предприятий всех размеров."
+    }
+  }
+}

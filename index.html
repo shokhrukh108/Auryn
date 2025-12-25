@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURYN</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #fff;
+        color: #000;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 40px;
+      }
+
+      nav a {
+        color: #000;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: opacity 0.3s;
+      }
+
+      nav a:hover {
+        opacity: 0.6;
+      }
+
+      .cta-btn {
+        background: #000;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 14px;
+        transition: opacity 0.3s;
+      }
+
+      .cta-btn:hover {
+        opacity: 0.8;
+      }
+
+      .language-selector {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .lang-btn {
+        background: transparent;
+        border: 1px solid #e0e0e0;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+        color: #666;
+        transition: all 0.3s;
+      }
+
+      .lang-btn.active {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      .lang-btn:hover {
+        border-color: #000;
+      }
+
+      /* Hero Section */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100vh;
+        align-items: center;
+        padding: 80px 50px 0;
+        gap: 60px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Decorative background circles */
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        left: -100px;
+        width: 400px;
+        height: 400px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: 150px;
+        right: -150px;
+        width: 350px;
+        height: 350px;
+        background: rgba(0, 0, 0, 0.03);
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      .hero-content {
+        z-index: 10;
+        padding-top: 60px;
+      }
+
+      .hero h1 {
+        font-size: 56px;
+        line-height: 1.1;
+        margin-bottom: 24px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 32px;
+        line-height: 1.6;
+        max-width: 500px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 16px;
+      }
+
+      .primary-btn {
+        background: #000;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: opacity 0.3s;
+      }
+
+      .primary-btn:hover {
+        opacity: 0.8;
+      }
+
+      .secondary-btn {
+        background: transparent;
+        border: 1px solid #000;
+        padding: 13px 31px;
+        border-radius: 4px;
+        color: #000;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .secondary-btn:hover {
+        background: #f0f0f0;
+      }
+
+      .spline-container {
+        height: 600px;
+        border-radius: 8px;
+        overflow: visible;
+        background: #f5f5f5;
+        position: relative;
+      }
+
+      .spline-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 8px;
+      }
+
+      /* Decorative circles to mask watermark */
+      .spline-container::before {
+        content: "";
+        position: absolute;
+        bottom: -30px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        background: #000;
+        border-radius: 50%;
+        opacity: 0.8;
+        z-index: 15;
+      }
+
+      .spline-container::after {
+        content: "";
+        position: absolute;
+        bottom: 20px;
+        right: 15px;
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        z-index: 12;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 100px 50px;
+        background: #f9f9f9;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 40px;
+        margin-bottom: 60px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      /* Problem Section */
+      .problem-section {
+        padding: 100px 50px;
+        background: #fff;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .problem-text h2 {
+        font-size: 36px;
+        margin-bottom: 24px;
+        font-weight: 700;
+      }
+
+      .problem-list {
+        list-style: none;
+      }
+
+      .problem-list li {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 16px;
+        padding-left: 28px;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      .problem-list li:before {
+        content: "×";
+        position: absolute;
+        left: 0;
+        color: #d32f2f;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .problem-stat {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        padding: 32px;
+        border-radius: 8px;
+        margin-top: 24px;
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 8px;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: #666;
+      }
+
+      /* Solution Section */
+      .solution-section {
+        padding: 100px 50px;
+        background: #f9f9f9;
+      }
+
+      .solution-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .solution-text h2 {
+        font-size: 36px;
+        margin-bottom: 24px;
+        font-weight: 700;
+      }
+
+      .solution-benefits {
+        list-style: none;
+      }
+
+      .solution-benefits li {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 16px;
+        padding-left: 28px;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      .solution-benefits li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #2e7d32;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .solution-image {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 40px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 64px;
+      }
+
+      /* Tech Stack Section */
+      .tech-section {
+        padding: 100px 50px;
+        background: #fff;
+      }
+
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .tech-card {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        padding: 28px;
+        border-radius: 8px;
+        text-align: center;
+        transition: all 0.3s;
+      }
+
+      .tech-card:hover {
+        border-color: #000;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .tech-icon {
+        font-size: 40px;
+        margin-bottom: 16px;
+        color: #000;
+      }
+
+      .icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 16px;
+      }
+
+      .tech-card h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .tech-card p {
+        font-size: 13px;
+        color: #666;
+      }
+
+      /* Capabilities Section */
+      .capabilities-section {
+        padding: 100px 50px;
+        background: #000;
+      }
+
+      .capabilities-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .capability-card {
+        background: #1a1a1a;
+        border: 1px solid #333;
+        padding: 40px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .capability-card:hover {
+        border-color: #fff;
+        box-shadow: 0 2px 12px rgba(255, 255, 255, 0.1);
+      }
+
+      .capability-card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #fff;
+      }
+
+      .capability-card p {
+        font-size: 14px;
+        color: #ccc;
+        line-height: 1.6;
+      }
+
+      /* Market & Opportunity Section */
+      .market-section {
+        padding: 100px 50px;
+        background: #fff;
+      }
+
+      .market-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .market-content h2 {
+        font-size: 36px;
+        margin-bottom: 24px;
+        font-weight: 700;
+      }
+
+      .market-content p {
+        font-size: 16px;
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+
+      .market-highlight {
+        background: #f9f9f9;
+        border-left: 4px solid #000;
+        padding: 24px;
+        margin-top: 24px;
+        border-radius: 4px;
+      }
+
+      .market-highlight strong {
+        font-size: 18px;
+        color: #000;
+      }
+
+      /* Business Model Section */
+      .business-section {
+        padding: 100px 50px;
+        background: #f9f9f9;
+      }
+
+      .business-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .business-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 40px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .business-card:hover {
+        border-color: #000;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .business-card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .business-card p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Roadmap Section */
+      .roadmap-section {
+        padding: 100px 50px;
+        background: #fff;
+      }
+
+      .roadmap-timeline {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .roadmap-stage {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        padding: 32px;
+        border-radius: 8px;
+        position: relative;
+      }
+
+      .roadmap-stage h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .roadmap-stage p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .stage-badge {
+        display: inline-block;
+        background: #000;
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 80px 50px;
+        background: #000;
+        color: #fff;
+        text-align: center;
+      }
+
+      .cta-section h2 {
+        font-size: 40px;
+        margin-bottom: 24px;
+        font-weight: 700;
+      }
+
+      .cta-section p {
+        font-size: 18px;
+        color: #ccc;
+        margin-bottom: 32px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-btn-group {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .cta-btn-primary {
+        background: #fff;
+        color: #000;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .cta-btn-primary:hover {
+        transform: scale(1.05);
+      }
+
+      .cta-btn-secondary {
+        background: transparent;
+        color: #fff;
+        border: 2px solid #fff;
+        padding: 14px 38px;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .cta-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      @media (max-width: 1024px) {
+        .problem-grid,
+        .solution-grid,
+        .market-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tech-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .capabilities-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .business-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .roadmap-timeline {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .tech-grid,
+        .capabilities-grid,
+        .business-grid,
+        .roadmap-timeline {
+          grid-template-columns: 1fr;
+        }
+
+        .section-title {
+          font-size: 28px;
+        }
+
+        .problem-text h2,
+        .solution-text h2,
+        .market-content h2 {
+          font-size: 28px;
+        }
+
+        .cta-section h2 {
+          font-size: 28px;
+        }
+
+        .cta-btn-group {
+          flex-direction: column;
+        }
+
+        nav {
+          padding: 15px 20px;
+        }
+
+        nav ul {
+          gap: 15px;
+          font-size: 12px;
+        }
+      }
+
+      .feature-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 32px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .feature-card:hover {
+        border-color: #000;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .feature-icon {
+        font-size: 32px;
+        margin-bottom: 16px;
+      }
+
+      .feature-card h3 {
+        font-size: 18px;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .feature-card p {
+        color: #666;
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      /* Footer */
+      footer {
+        background: #fff;
+        padding: 50px;
+        text-align: center;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      footer p {
+        color: #666;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 20px;
+      }
+
+      .footer-links a {
+        color: #000;
+        text-decoration: none;
+        font-size: 14px;
+        transition: opacity 0.3s;
+      }
+
+      .footer-links a:hover {
+        opacity: 0.6;
+      }
+
+      @media (max-width: 1024px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 80px 30px 0;
+        }
+
+        .features-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        nav {
+          padding: 15px 30px;
+        }
+
+        nav ul {
+          gap: 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 80px 20px 0;
+          gap: 40px;
+        }
+
+        .hero h1 {
+          font-size: 36px;
+        }
+
+        .spline-container {
+          height: 400px;
+        }
+
+        nav ul {
+          gap: 15px;
+          font-size: 12px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        nav {
+          padding: 15px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">AURYN</div>
+      <ul>
+        <li>
+          <a href="#home" data-key="nav.home">Home</a>
+        </li>
+        <li>
+          <a href="#capabilities" data-key="nav.features">Features</a>
+        </li>
+        <li>
+          <a href="#techStack">Tech Stack</a>
+        </li>
+        <li>
+          <a href="#roadmap">Roadmap</a>
+        </li>
+      </ul>
+      <div style="display: flex; gap: 20px; align-items: center">
+        <div class="language-selector">
+          <button class="lang-btn active" onclick="switchLanguage('en')">
+            EN
+          </button>
+          <button class="lang-btn" onclick="switchLanguage('ru')">РУ</button>
+        </div>
+        <button
+          class="cta-btn"
+          onclick="document.getElementById('business').scrollIntoView({ behavior: 'smooth' })"
+          data-key="nav.getStarted"
+        >
+          Get Started
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section with Spline 3D -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1 data-key="hero.title">
+          Voice-Controlled AI That Automates Your Digital Workflow
+        </h1>
+        <p data-key="hero.description">
+          AURYN is an intelligent automation agent that listens to your
+          commands, understands your intent, and autonomously executes browser
+          workflows — no scripts, no APIs, no manual setup required.
+        </p>
+        <div class="hero-buttons">
+          <button
+            class="primary-btn"
+            onclick="document.getElementById('business').scrollIntoView({ behavior: 'smooth' })"
+            data-key="hero.scheduleDemo"
+          >
+            Schedule Demo
+          </button>
+          <button
+            class="secondary-btn"
+            onclick="document.getElementById('market').scrollIntoView({ behavior: 'smooth' })"
+            data-key="hero.readPitch"
+          >
+            Read Pitch Deck
+          </button>
+        </div>
+      </div>
+      <div class="spline-container">
+        <iframe
+          src="https://my.spline.design/nexbotrobotcharacterconcept-f6m5dclTAEk7V3I3TSZfxRH3/?noAutoLoad=false&hideWatermark=true"
+          allowfullscreen
+        ></iframe>
+        <!-- Decorative circles to mask watermark -->
+        <div
+          style="
+            position: absolute;
+            bottom: -40px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: #000;
+            border-radius: 50%;
+            opacity: 0.85;
+            z-index: 15;
+            pointer-events: none;
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            z-index: 12;
+            pointer-events: none;
+          "
+        ></div>
+        <div
+          style="
+            position: absolute;
+            top: -80px;
+            left: 10%;
+            width: 150px;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 50%;
+            z-index: 11;
+            pointer-events: none;
+          "
+        ></div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+      <div class="problem-grid">
+        <div class="problem-text">
+          <h2 data-key="problem.title">The Problem We Solve</h2>
+          <ul class="problem-list" data-key="problem.list">
+            <li>
+              Teams waste 15+ hours per week on repetitive browser-based tasks
+            </li>
+            <li>
+              Manual workflows are error-prone and slow, costing businesses
+              millions annually
+            </li>
+            <li>
+              Current RPA solutions require IT setup, training, and ongoing
+              maintenance
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="problem-stat">
+            <div class="stat-value" data-key="problem.stat1Value">$1.2T</div>
+            <div class="stat-label" data-key="problem.stat1Label">
+              Global wasted productivity annually in knowledge work processes
+            </div>
+          </div>
+          <div class="problem-stat">
+            <div class="stat-value" data-key="problem.stat2Value">40%</div>
+            <div class="stat-label" data-key="problem.stat2Label">
+              of enterprise tasks are highly repetitive and automatable
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+      <div class="solution-grid">
+        <div class="solution-image">
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 16px;
+              font-size: 48px;
+            "
+          >
+            <i class="bi bi-robot"></i>
+            <i class="bi bi-mic"></i>
+            <i class="bi bi-globe"></i>
+          </div>
+        </div>
+        <div class="solution-text">
+          <h2 data-key="solution.title">Meet AURYN</h2>
+          <ul class="solution-benefits" data-key="solution.benefits">
+            <li>Listen to voice commands in natural language</li>
+            <li>Understand complex workflows and edge cases</li>
+            <li>
+              Execute browser tasks autonomously without human intervention
+            </li>
+            <li>Learn from interactions to improve over time</li>
+            <li>Secure, local-first, enterprise-ready</li>
+            <li>No APIs, no scripts, no IT involvement needed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="tech-section" id="techStack">
+      <h2 class="section-title" data-key="techStack.title">Technology Stack</h2>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-cpu"></i></div>
+          <h3 data-key="techStack.cards.0.title">AI Core</h3>
+          <p data-key="techStack.cards.0.desc">
+            Mistral 7B / Phi-3 for lightweight, on-device reasoning and dialogue
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-mic"></i></div>
+          <h3 data-key="techStack.cards.1.title">Voice Interface</h3>
+          <p data-key="techStack.cards.1.desc">
+            Coqui TTS/STT for real-time multilingual speech interaction
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-eye"></i></div>
+          <h3 data-key="techStack.cards.2.title">Vision & DOM</h3>
+          <p data-key="techStack.cards.2.desc">
+            Browser DOM parsing + OCR for intelligent element recognition
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-gear"></i></div>
+          <h3 data-key="techStack.cards.3.title">Automation Engine</h3>
+          <p data-key="techStack.cards.3.desc">
+            Playwright for precise browser control and workflow execution
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-database"></i></div>
+          <h3 data-key="techStack.cards.4.title">Memory System</h3>
+          <p data-key="techStack.cards.4.desc">
+            ChromaDB + SQLite for episodic and semantic memory storage
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-book"></i></div>
+          <h3 data-key="techStack.cards.5.title">Knowledge Base</h3>
+          <p data-key="techStack.cards.5.desc">
+            RAG-powered retrieval for contextual, domain-specific responses
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-cloud"></i></div>
+          <h3 data-key="techStack.cards.6.title">Cloud Integration</h3>
+          <p data-key="techStack.cards.6.desc">
+            Lightweight cloud reasoning layer for scalability
+          </p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon"><i class="bi bi-shield-lock"></i></div>
+          <h3 data-key="techStack.cards.7.title">Security</h3>
+          <p data-key="techStack.cards.7.desc">
+            End-to-end encryption, local-first architecture, zero data exposure
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities-section">
+      <h2 class="section-title" data-key="capabilities.title">
+        Core Capabilities
+      </h2>
+      <div class="capabilities-grid">
+        <div class="capability-card">
+          <h3>
+            <i class="bi bi-target" style="margin-right: 8px"></i
+            ><span data-key="capabilities.cards.0.title"
+              >Intelligent Task Planning</span
+            >
+          </h3>
+          <p data-key="capabilities.cards.0.desc">
+            Decomposes complex commands into multi-step workflows. Understands
+            dependencies, validates state changes, and adapts in real-time.
+          </p>
+        </div>
+        <div class="capability-card">
+          <h3>
+            <i class="bi bi-lightbulb" style="margin-right: 8px"></i
+            ><span data-key="capabilities.cards.1.title"
+              >Behavioral Learning</span
+            >
+          </h3>
+          <p data-key="capabilities.cards.1.desc">
+            Observes how users interact with platforms. Learns UI patterns,
+            workflow sequences, and business logic without explicit programming.
+          </p>
+        </div>
+        <div class="capability-card">
+          <h3>
+            <i class="bi bi-globe" style="margin-right: 8px"></i
+            ><span data-key="capabilities.cards.2.title"
+              >Multi-Language Support</span
+            >
+          </h3>
+          <p data-key="capabilities.cards.2.desc">
+            Native support for English, Uzbek, Russian. Automatically detects
+            user language and responds accordingly.
+          </p>
+        </div>
+        <div class="capability-card">
+          <h3>
+            <i class="bi bi-lightning-fill" style="margin-right: 8px"></i
+            ><span data-key="capabilities.cards.3.title"
+              >Near-Zero Latency</span
+            >
+          </h3>
+          <p data-key="capabilities.cards.3.desc">
+            Local-first architecture ensures sub-second response times. Perfect
+            for real-time customer interactions and time-critical processes.
+          </p>
+        </div>
+        <div class="capability-card">
+          <h3>
+            <i class="bi bi-arrow-repeat" style="margin-right: 8px"></i
+            ><span data-key="capabilities.cards.4.title"
+              >Self-Healing Workflows</span
+            >
+          </h3>
+          <p data-key="capabilities.cards.4.desc">
+            Automatically adapts when UI changes. Recognizes structural
+            fingerprints and recovers from failed steps intelligently.
+          </p>
+        </div>
+        <div class="capability-card">
+          <h3>
+            <i class="bi bi-graph-up" style="margin-right: 8px"></i
+            ><span data-key="capabilities.cards.5.title"
+              >Analytics & Insights</span
+            >
+          </h3>
+          <p data-key="capabilities.cards.5.desc">
+            Tracks task success rates, user preferences, and platform patterns.
+            Provides actionable insights for continuous improvement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Opportunity Section -->
+    <section class="market-section">
+      <div class="market-grid">
+        <div class="market-content">
+          <h2 data-key="market.title">Market Opportunity</h2>
+          <p data-key="market.description">
+            The AI automation market is exploding. Enterprises are desperate for
+            intelligent, API-free automation that learns and adapts.
+          </p>
+          <p data-key="market.tam">
+            <strong>Total Addressable Market (TAM):</strong> $200B+ (global
+            process automation + AI labor market)
+          </p>
+          <p><strong>Initial Focus:</strong></p>
+          <ul
+            style="list-style: none; padding-left: 0; margin-top: 16px"
+            data-key="market.focusAreas"
+          >
+            <li
+              style="
+                margin-bottom: 12px;
+                padding-left: 28px;
+                position: relative;
+              "
+            >
+              <span style="position: absolute; left: 0">→</span>Customer
+              Support: $50B market (scale from chatbots to full automation)
+            </li>
+            <li
+              style="
+                margin-bottom: 12px;
+                padding-left: 28px;
+                position: relative;
+              "
+            >
+              <span style="position: absolute; left: 0">→</span>Logistics &
+              Dispatch: $30B market (automate booking, tracking, coordination)
+            </li>
+            <li
+              style="
+                margin-bottom: 12px;
+                padding-left: 28px;
+                position: relative;
+              "
+            >
+              <span style="position: absolute; left: 0">→</span>Enterprise
+              Workflows: $100B+ market (HR, finance, procurement automation)
+            </li>
+          </ul>
+          <div class="market-highlight">
+            <strong>Why Now?</strong><br />
+            Open-source LLMs, multi-modal vision, and consumer voice tech have
+            reached parity with proprietary solutions. First-mover advantage is
+            critical.
+          </div>
+        </div>
+        <div>
+          <div
+            style="
+              background: #f9f9f9;
+              border: 1px solid #e0e0e0;
+              padding: 40px;
+              border-radius: 8px;
+            "
+          >
+            <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 24px">
+              <i class="bi bi-star" style="margin-right: 8px; color: #000"></i
+              >Competitive Advantages
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div>
+                <strong style="font-size: 14px; color: #000"
+                  >Voice-First Interaction</strong
+                >
+                <p style="font-size: 13px; color: #666; margin-top: 4px">
+                  Competitors lack real-time voice. We lead the conversational
+                  automation space.
+                </p>
+              </div>
+              <div>
+                <strong style="font-size: 14px; color: #000"
+                  >No API Dependency</strong
+                >
+                <p style="font-size: 13px; color: #666; margin-top: 4px">
+                  Works with any website. Competitors are locked to specific
+                  platforms or require APIs.
+                </p>
+              </div>
+              <div>
+                <strong style="font-size: 14px; color: #000"
+                  >Self-Healing Autonomy</strong
+                >
+                <p style="font-size: 13px; color: #666; margin-top: 4px">
+                  Learns and adapts automatically. Requires minimal retraining
+                  versus rigid RPA tools.
+                </p>
+              </div>
+              <div>
+                <strong style="font-size: 14px; color: #000"
+                  >Local-First Privacy</strong
+                >
+                <p style="font-size: 13px; color: #666; margin-top: 4px">
+                  Data stays on-device. Enterprise-grade security;
+                  GDPR-compliant out of the box.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Model Section -->
+    <section class="business-section">
+      <h2 class="section-title" data-key="business.title">
+        Business Model & Revenue
+      </h2>
+      <div class="business-grid">
+        <div class="business-card">
+          <h3>
+            <i class="bi bi-credit-card" style="margin-right: 8px"></i
+            ><span data-key="business.cards.0.title">SaaS Subscription</span>
+          </h3>
+          <p
+            data-key="business.cards.0.price"
+            style="font-weight: bold; margin-bottom: 12px"
+          >
+            $250–$1,000/month
+          </p>
+          <p data-key="business.cards.0.desc">
+            Per organization based on automation volume and priority support.
+            Tiered plans for SMBs → Enterprise.
+          </p>
+        </div>
+        <div class="business-card">
+          <h3>
+            <i class="bi bi-robot" style="margin-right: 8px"></i
+            ><span data-key="business.cards.1.title"
+              >AI Operator-as-a-Service</span
+            >
+          </h3>
+          <p
+            data-key="business.cards.1.price"
+            style="font-weight: bold; margin-bottom: 12px"
+          >
+            $2,000–$25,000/month
+          </p>
+          <p data-key="business.cards.1.desc">
+            Dedicated agents managing specific business processes. Pay per
+            workflow executed.
+          </p>
+        </div>
+        <div class="business-card">
+          <h3>
+            <i class="bi bi-building" style="margin-right: 8px"></i
+            ><span data-key="business.cards.2.title">Enterprise Licensing</span>
+          </h3>
+          <p
+            data-key="business.cards.2.price"
+            style="font-weight: bold; margin-bottom: 12px"
+          >
+            Custom pricing
+          </p>
+          <p data-key="business.cards.2.desc">
+            For on-premise deployment, white-label integration, and custom
+            industry solutions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap-section" id="roadmap">
+      <h2 class="section-title" data-key="roadmap.title">Product Roadmap</h2>
+      <div class="roadmap-timeline">
+        <div class="roadmap-stage">
+          <span class="stage-badge">Q1 2025</span>
+          <h3>
+            <i class="bi bi-rocket" style="margin-right: 8px"></i
+            ><span data-key="roadmap.stages.0.title">MVP Launch</span>
+          </h3>
+          <p data-key="roadmap.stages.0.desc">
+            Browser-only agent with voice control. Support for customer support
+            workflows.
+          </p>
+        </div>
+        <div class="roadmap-stage">
+          <span class="stage-badge">Q2 2025</span>
+          <h3>
+            <i class="bi bi-arrows-expand" style="margin-right: 8px"></i
+            ><span data-key="roadmap.stages.1.title">Multi-Platform</span>
+          </h3>
+          <p data-key="roadmap.stages.1.desc">
+            Desktop automation (PyAutoGUI). Logistics workflow templates.
+          </p>
+        </div>
+        <div class="roadmap-stage">
+          <span class="stage-badge">Q3 2025</span>
+          <h3>
+            <i class="bi bi-shield-check" style="margin-right: 8px"></i
+            ><span data-key="roadmap.stages.2.title">Enterprise Ready</span>
+          </h3>
+          <p data-key="roadmap.stages.2.desc">
+            On-premise deployment. Custom integrations. Advanced analytics.
+          </p>
+        </div>
+        <div class="roadmap-stage">
+          <span class="stage-badge">Q4 2025+</span>
+          <h3>
+            <i class="bi bi-diagram-3" style="margin-right: 8px"></i
+            ><span data-key="roadmap.stages.3.title">Universal Automation</span>
+          </h3>
+          <p data-key="roadmap.stages.3.desc">
+            Marketplace of pre-built workflows. Industry-specific agents. API
+            ecosystem.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="capabilities-section" id="capabilities">
+      <div style="max-width: 1400px; margin: 0 auto">
+        <h2
+          style="
+            font-size: 36px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-align: center;
+            color: #fff;
+          "
+        >
+          Key Capabilities
+        </h2>
+        <p
+          style="
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+          "
+        >
+          Powerful features designed to automate your workflows intelligently
+        </p>
+
+        <div class="capabilities-grid">
+          <div class="capability-card">
+            <h3 data-key="capabilities.cards.0.title">
+              Intelligent Task Planning
+            </h3>
+            <p data-key="capabilities.cards.0.desc">
+              Decomposes complex commands into multi-step workflows. Understands
+              dependencies, validates state changes, and adapts in real-time.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <h3 data-key="capabilities.cards.1.title">Behavioral Learning</h3>
+            <p data-key="capabilities.cards.1.desc">
+              Observes how users interact with platforms. Learns UI patterns,
+              workflow sequences, and business logic without explicit
+              programming.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <h3 data-key="capabilities.cards.2.title">
+              Multi-Language Support
+            </h3>
+            <p data-key="capabilities.cards.2.desc">
+              Native support for English and Russian. Automatically detects user
+              language and responds accordingly.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <h3 data-key="capabilities.cards.3.title">Near-Zero Latency</h3>
+            <p data-key="capabilities.cards.3.desc">
+              Local-first architecture ensures sub-second response times.
+              Perfect for real-time customer interactions and time-critical
+              processes.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <h3 data-key="capabilities.cards.4.title">
+              Self-Healing Workflows
+            </h3>
+            <p data-key="capabilities.cards.4.desc">
+              Automatically adapts when UI changes. Recognizes structural
+              fingerprints and recovers from failed steps intelligently.
+            </p>
+          </div>
+
+          <div class="capability-card">
+            <h3 data-key="capabilities.cards.5.title">Analytics & Insights</h3>
+            <p data-key="capabilities.cards.5.desc">
+              Tracks task success rates, user preferences, and platform
+              patterns. Provides actionable insights for continuous improvement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 AURYN. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+
+    <script>
+      let translations = {};
+      let currentLanguage = localStorage.getItem("aurynLanguage") || "en";
+
+      // Load translations from JSON file
+      fetch("translations.json")
+        .then((response) => response.json())
+        .then((data) => {
+          translations = data;
+          // Apply saved language on page load
+          applyTranslations(currentLanguage);
+          document.querySelectorAll(".lang-btn").forEach((btn, idx) => {
+            const langs = ["en", "ru", "uz"];
+            if (langs[idx] === currentLanguage) {
+              btn.classList.add("active");
+            }
+          });
+        })
+        .catch((error) => console.error("Error loading translations:", error));
+
+      function applyTranslations(lang) {
+        document.querySelectorAll("[data-key]").forEach((element) => {
+          const keys = element.getAttribute("data-key").split(".");
+          let value = translations[lang];
+
+          for (let key of keys) {
+            if (value && typeof value === "object") {
+              value = value[key];
+            }
+          }
+
+          if (value) {
+            if (Array.isArray(value)) {
+              element.innerHTML = value
+                .map((item) => `<li>${item}</li>`)
+                .join("");
+            } else if (typeof value === "string") {
+              element.innerHTML = value;
+            }
+          }
+        });
+      }
+
+      function switchLanguage(lang) {
+        currentLanguage = lang;
+        localStorage.setItem("aurynLanguage", lang);
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        applyTranslations(lang);
+      }
+
+      // Old inline translations (kept for reference)
+      const oldTranslations = {
+        en: {
+          home: "Home",
+          features: "Features",
+          about: "About",
+          contact: "Contact",
+          "get-started": "Get Started",
+          "voice-controlled":
+            "Voice-Controlled AI That Automates Your Digital Workflow",
+          "auryn-desc":
+            "AURYN is an intelligent automation agent that listens to your commands, understands your intent, and autonomously executes browser workflows — no scripts, no APIs, no manual setup required.",
+          "schedule-demo": "Schedule Demo",
+          "read-pitch": "Read Pitch Deck",
+          "problem-title": "The Problem We Solve",
+          "problem-1":
+            "Teams waste 15+ hours per week on repetitive browser-based tasks",
+          "problem-2":
+            "Manual workflows are error-prone and slow, costing businesses millions annually",
+          "problem-3":
+            "Current RPA solutions require IT setup, training, and ongoing maintenance",
+          "market-stat": "$1.2 Trillion",
+          "stat-label": "wasted annually on automatable tasks",
+          automatable: "40% of workplace tasks can be automated today",
+          "solution-title": "Meet AURYN",
+          "solution-1": "Listen to voice commands in natural language",
+          "solution-2": "Understand complex workflows and edge cases",
+          "solution-3":
+            "Execute browser tasks autonomously without human intervention",
+          "solution-4": "Learn from interactions to improve over time",
+          "solution-5": "Secure, local-first, enterprise-ready",
+          "solution-6": "No APIs, no scripts, no IT involvement needed",
+          "tech-stack": "The Tech Stack",
+          "ai-core": "AI Core",
+          "ai-core-desc":
+            "Mistral 7B / Phi-3 for lightweight, on-device reasoning and dialogue",
+          "voice-interface": "Voice Interface",
+          "voice-desc":
+            "Coqui TTS/STT for real-time multilingual speech interaction",
+          vision: "Vision & DOM",
+          "vision-desc":
+            "Browser DOM parsing + OCR for intelligent element recognition",
+          automation: "Automation Engine",
+          "automation-desc":
+            "Playwright for precise browser control and workflow execution",
+          memory: "Memory System",
+          "memory-desc":
+            "ChromaDB + SQLite for episodic and semantic memory storage",
+          knowledge: "Knowledge Base",
+          "knowledge-desc":
+            "RAG-powered retrieval for contextual, domain-specific responses",
+          cloud: "Cloud Integration",
+          "cloud-desc": "Lightweight cloud reasoning layer for scalability",
+          security: "Security",
+          "security-desc":
+            "End-to-end encryption, local-first architecture, zero data exposure",
+          capabilities: "Key Capabilities",
+          "intelligent-planning": "Intelligent Task Planning",
+          "intelligent-desc":
+            "Decomposes complex commands into multi-step workflows. Understands dependencies, validates state changes, and adapts in real-time.",
+          "behavioral-learning": "Behavioral Learning",
+          "behavioral-desc":
+            "Observes how users interact with platforms. Learns UI patterns, workflow sequences, and business logic without explicit programming.",
+          "multi-language": "Multi-Language Support",
+          "multi-lang-desc":
+            "Native support for English, Uzbek, Russian. Automatically detects user language and responds accordingly.",
+          latency: "Near-Zero Latency",
+          "latency-desc":
+            "Local-first architecture ensures sub-second response times. Perfect for real-time customer interactions and time-critical processes.",
+          "self-healing": "Self-Healing Workflows",
+          "self-healing-desc":
+            "Automatically adapts when UI changes. Recognizes structural fingerprints and recovers from failed steps intelligently.",
+          analytics: "Analytics & Insights",
+          "analytics-desc":
+            "Tracks task success rates, user preferences, and platform patterns. Provides actionable insights for continuous improvement.",
+          "market-opportunity": "Market Opportunity",
+          tam: "$200B+ TAM",
+          "tam-desc":
+            "Global RPA/Automation market growing 30% YoY. Central Asia emerging as high-growth region.",
+          "competitive-title": "Competitive Advantages",
+          "competitive-1": "Voice-first interaction (unique in RPA space)",
+          "competitive-2":
+            "Zero setup time vs. traditional RPA (weeks → minutes)",
+          "competitive-3": "Local-first privacy (no cloud dependency)",
+          "competitive-4": "Multilingual out-of-the-box (EN/RU/UZ)",
+          "business-model": "Business Model & Revenue Streams",
+          saas: "SaaS Subscription",
+          "saas-desc":
+            "$500–$2,000/month per organization based on automation volume and priority support. Tiered plans for SMBs → Enterprise.",
+          "operator-service": "AI Operator-as-a-Service",
+          "operator-desc":
+            "$5,000–$50,000/month for dedicated agents managing specific business processes. Pay per workflow executed.",
+          enterprise: "Enterprise Licensing",
+          "enterprise-desc":
+            "Custom pricing for on-premise deployment, white-label integration, and custom industry solutions.",
+          roadmap: "Product Roadmap",
+          "mvp-launch": "MVP Launch",
+          "mvp-desc":
+            "Browser-only agent with voice control. Support for customer support workflows.",
+          "multi-platform": "Multi-Platform",
+          "multi-desc":
+            "Desktop automation (PyAutoGUI). Logistics workflow templates.",
+          "enterprise-ready": "Enterprise Ready",
+          "enterprise-ready-desc":
+            "On-premise deployment. Custom integrations. Advanced analytics.",
+          universal: "Universal Automation",
+          "universal-desc":
+            "Marketplace of pre-built workflows. Industry-specific agents. API ecosystem.",
+          "cta-title": "Ready to Transform Your Workflows?",
+          "cta-desc":
+            "AURYN brings voice-controlled automation to Central Asia. No complexity. No setup. Pure automation.",
+          "schedule-call": "Schedule Investment Call",
+          "join-beta": "Join Beta Program",
+        },
+        ru: {
+          home: "Главная",
+          features: "Возможности",
+          about: "О нас",
+          contact: "Контакты",
+          "get-started": "Начать",
+          "voice-controlled":
+            "Голосовой ИИ, который автоматизирует ваши цифровые рабочие процессы",
+          "auryn-desc":
+            "AURYN — это интеллектуальный агент автоматизации, который слушает ваши команды, понимает вашу цель и автономно выполняет рабочие процессы браузера — без скриптов, без API, без необходимости настройки.",
+          "schedule-demo": "Запланировать демо",
+          "read-pitch": "Прочитать презентацию",
+          "problem-title": "Проблема, которую мы решаем",
+          "problem-1":
+            "Команды теряют 15+ часов в неделю на повторяющиеся задачи в браузере",
+          "problem-2":
+            "Ручные рабочие процессы подвержены ошибкам и медленны, что обходится компаниям в миллионы ежегодно",
+          "problem-3":
+            "Текущие решения RPA требуют настройки IT, обучения и постоянного обслуживания",
+          "market-stat": "$1,2 триллиона",
+          "stat-label": "теряется ежегодно на автоматизируемые задачи",
+          automatable:
+            "40% задач на рабочем месте можно автоматизировать прямо сейчас",
+          "solution-title": "Встречайте AURYN",
+          "solution-1": "Слушайте голосовые команды на естественном языке",
+          "solution-2": "Поймите сложные рабочие процессы и граничные случаи",
+          "solution-3":
+            "Выполняйте задачи браузера автономно без вмешательства человека",
+          "solution-4": "Учитесь на взаимодействиях, чтобы улучшать",
+          "solution-5":
+            "Защищено, локально-первое, готово к использованию на предприятии",
+          "solution-6": "Нет API, нет скриптов, не требуется участие IT",
+          "tech-stack": "Технический стек",
+          "ai-core": "ИИ ядро",
+          "ai-core-desc":
+            "Mistral 7B / Phi-3 для легкого локального рассуждения и диалога",
+          "voice-interface": "Голосовой интерфейс",
+          "voice-desc":
+            "Coqui TTS/STT для взаимодействия в реальном времени на нескольких языках",
+          vision: "Видение и DOM",
+          "vision-desc":
+            "Анализ DOM браузера + OCR для интеллектуального распознавания элементов",
+          automation: "Механизм автоматизации",
+          "automation-desc":
+            "Playwright для точного управления браузером и выполнения рабочих процессов",
+          memory: "Система памяти",
+          "memory-desc":
+            "ChromaDB + SQLite для хранения эпизодической и семантической памяти",
+          knowledge: "База знаний",
+          "knowledge-desc":
+            "Поиск на основе RAG для контекстных, ориентированных на домен ответов",
+          cloud: "Облачная интеграция",
+          "cloud-desc":
+            "Легкий слой облачного рассуждения для масштабируемости",
+          security: "Безопасность",
+          "security-desc":
+            "Сквозное шифрование, локально-первая архитектура, нулевое разоблачение данных",
+          capabilities: "Ключевые возможности",
+          "intelligent-planning": "Интеллектуальное планирование задач",
+          "intelligent-desc":
+            "Разбивает сложные команды на многошаговые рабочие процессы. Понимает зависимости, проверяет изменения состояния и адаптируется в реальном времени.",
+          "behavioral-learning": "Обучение поведению",
+          "behavioral-desc":
+            "Наблюдает, как пользователи взаимодействуют с платформами. Изучает шаблоны пользовательского интерфейса, последовательности рабочих процессов и деловую логику без явного программирования.",
+          "multi-language": "Поддержка нескольких языков",
+          "multi-lang-desc":
+            "Встроенная поддержка английского, узбекского, русского. Автоматически определяет язык пользователя и отвечает соответственно.",
+          latency: "Минимальная задержка",
+          "latency-desc":
+            "Локально-первая архитектура обеспечивает время отклика менее одной секунды. Идеально для взаимодействия с клиентами в реальном времени и критичных по времени процессов.",
+          "self-healing": "Самовосстанавливающиеся рабочие процессы",
+          "self-healing-desc":
+            "Автоматически адаптируется при изменении пользовательского интерфейса. Распознает структурные отпечатки и разумно восстанавливается после ошибок.",
+          analytics: "Аналитика и наблюдение",
+          "analytics-desc":
+            "Отслеживает показатели успеха задач, предпочтения пользователей и шаблоны платформы. Предоставляет действенные рекомендации для непрерывного совершенствования.",
+          "market-opportunity": "Рыночная возможность",
+          tam: "$200 млрд + TAM",
+          "tam-desc":
+            "Глобальный рынок RPA/автоматизации растет на 30% в год. Центральная Азия — быстрорастущий регион.",
+          "competitive-title": "Конкурентные преимущества",
+          "competitive-1":
+            "Взаимодействие, ориентированное на голос (уникально в пространстве RPA)",
+          "competitive-2":
+            "Нулевое время настройки против традиционного RPA (недели → минуты)",
+          "competitive-3":
+            "Локально-первая приватность (нет облачной зависимости)",
+          "competitive-4": "Многоязычность из коробки (EN/RU/UZ)",
+          "business-model": "Бизнес-модель и потоки доходов",
+          saas: "SaaS подписка",
+          "saas-desc":
+            "$500–$2000/месяц для организации на основе объема автоматизации и приоритетной поддержки. Многоуровневые планы для малых и средних предприятий → Предприятия.",
+          "operator-service": "ИИ оператор как услуга",
+          "operator-desc":
+            "$5000–$50000/месяц за выделенные агенты, управляющие конкретными бизнес-процессами. Оплата за выполненный рабочий процесс.",
+          enterprise: "Лицензирование для предприятия",
+          "enterprise-desc":
+            "Пользовательские цены за локальное развертывание, интеграцию white-label и пользовательские решения для отрасли.",
+          roadmap: "Дорожная карта продукта",
+          "mvp-launch": "Запуск MVP",
+          "mvp-desc":
+            "Агент только для браузера с голосовым управлением. Поддержка рабочих процессов поддержки клиентов.",
+          "multi-platform": "Мультиплатформенность",
+          "multi-desc":
+            "Автоматизация рабочего стола (PyAutoGUI). Шаблоны рабочих процессов логистики.",
+          "enterprise-ready": "Готово к использованию на предприятии",
+          "enterprise-ready-desc":
+            "Локальное развертывание. Пользовательские интеграции. Расширенная аналитика.",
+          universal: "Универсальная автоматизация",
+          "universal-desc":
+            "Маркетплейс готовых рабочих процессов. Специализированные агенты. Экосистема API.",
+          "cta-title": "Готовы преобразовать свои рабочие процессы?",
+          "cta-desc":
+            "AURYN привносит голосовую автоматизацию в Центральную Азию. Без сложности. Без настройки. Чистая автоматизация.",
+          "schedule-call": "Запланировать инвестиционный звонок",
+          "join-beta": "Присоединиться к бета-программе",
+        },
+        uz: {
+          home: "Бош",
+          features: "Имкониятлар",
+          about: "Биз хақимизда",
+          contact: "Контакт",
+          "get-started": "Boshlash",
+          "voice-controlled":
+            "Сизнинг рақамли ишчи ажойиб жараённы автоматлаштирадиган Голос Тахкиқи ИИ",
+          "auryn-desc":
+            "AURYN — бу сизнинг буйруқларини эшитадиган, сизнинг ғаявоҳингни тушунадиган ва браузер ишчи жараённи мустақил бажарадиган ақлли автоматизациялаш агенти — скрипт ёқ, API ёқ, қўлай қуллиқ сўралмайди.",
+          "schedule-demo": "Демо режалаш",
+          "read-pitch": "Таклифни ўқиш",
+          "problem-title": "Биз ечадиган муамmo",
+          "problem-1":
+            "Жамоалар ҳар ҳафтада браузер асосидаги такрорланувчи вазифаларга 15+ соат иши сотадилар",
+          "problem-2":
+            "Қўл ишчи жараёнлари хатоларга тўлди ва секин, бу компанияларга йилига миллионларга туғади",
+          "problem-3":
+            "Ҳозирги RPA ечимлари IT қуллиқ, ўқув ва доимий қўллаб-қувватлашни талаб қилади",
+          "market-stat": "$1.2 триллион",
+          "stat-label": "йилига автоматизациялаш мумкин вазифаларга сотилади",
+          automatable: "Ишчи вазифаларнинг 40% бугун автоматизациялаш мумкин",
+          "solution-title": "AURYN-га кўз қўйинг",
+          "solution-1": "Табиий тилда голос буйруқларини эшитинг",
+          "solution-2":
+            "Мураккаб ишчи жараёнлари ва чегара ҳолатларини тушунинг",
+          "solution-3":
+            "Браузер вазифаларни инсон аралашувсиз мустақил бајарадилар",
+          "solution-4": "Ўзгартириш ўрганиш орқали яхшилаш",
+          "solution-5": "Хавфсиз, махаллий-биринчи, корхона учун тайор",
+          "solution-6": "API йўқ, скрипт йўқ, IT қатнашув талаб қилинмайди",
+          "tech-stack": "Техник Стек",
+          "ai-core": "ИИ ядро",
+          "ai-core-desc":
+            "Mistral 7B / Phi-3 ёнғин, ўн жойда сўндиришда ва диалог учун",
+          "voice-interface": "Голос интерфейси",
+          "voice-desc":
+            "Coqui TTS/STT ҳаминадан юқури вақт ўлчовида кўп-тилли сўзлашув ўчун",
+          vision: "Кўриш ва DOM",
+          "vision-desc":
+            "Браузер DOM парсинг + OCR ақлли элемент тўчқасида танишув учун",
+          automation: "Автоматизацийалаш Двигатель",
+          "automation-desc":
+            "Playwright браузер назорати ва ишчи жараён ижроси учун",
+          memory: "Хотира системаси",
+          "memory-desc":
+            "ChromaDB + SQLite эпизодик ва семантик хотира сақлаш учун",
+          knowledge: "Билим базаси",
+          "knowledge-desc":
+            "RAG хотирч ўтказувчилик контекстли, домен-ўзак жавобҳи учун",
+          cloud: "Булут интеграцияси",
+          "cloud-desc": "Масштабланиш учун ўнай булут сўндиршни қатлами",
+          security: "Хавфсизлик",
+          "security-desc":
+            "Ўх охирларидан шифрлаш, махаллий-биринчи архитектура, нол маълумот намойиш",
+          capabilities: "Асосий имкониятлар",
+          "intelligent-planning": "Ақлли вазифа режалашу",
+          "intelligent-desc":
+            "Мураккаб буйруқларни кўп-қадамли ишчи жараёнларга йириб мсчади. Асосқалар ўшириб, давлатни ўзгартириш ўқашоти ва ҳаминадан вақт ичида адаптвлаш қилади.",
+          "behavioral-learning": "Хулқ ўрганиш",
+          "behavioral-desc":
+            "Қандай фойдаланувчилар платформалар орқали ишлатилгани кўзолласт. UI ўзкатор, ишчи жараён ўзбеқчаст ва тиллик логикани афвосан программалашсиз ўрганади.",
+          "multi-language": "Кўп-тил қўллаши",
+          "multi-lang-desc":
+            "Инглиз, ўзбек, рус тилларида алад қўллаш. Автоматик фойдаланувчи тилини аникла ва мос жавоб беради.",
+          latency: "Йўқ-сўзутан Кечикиш",
+          "latency-desc":
+            "Махаллий-биринчи архитектура сут-сўзутан жавоб вактини таъминлайди. Ҳаминадан клиент ўзаро ферромо ва вақт-ҙрой жараёнлари учун идеал.",
+          "self-healing": "Ўзи-буюта Ишчи жараённлари",
+          "self-healing-desc":
+            "UI ўзгартириши вақтида автоматик адаптвлаш қилади. Структур сўзутани таниб ёки адаш қилишни ақллива бейчаңирҷаҳоси.",
+          analytics: "Аналитика ва Кузатув",
+          "analytics-desc":
+            "Вазифа муво-ззуса қил, фойдаланувчи қончови ва платформа ўзкатор қўлиш. Дойм-жасорат ҳамда рўяд жасоланиши учун қўл-қўл маслиҳат",
+          "market-opportunity": "Сарҳад имкониятлари",
+          tam: "$200 млрд+ TAM",
+          "tam-desc":
+            "Жаҳон RPA/автоматизация сотувсоз 30% йилига ўсади. Марказий Осиё юқори-ўсиш соҳаси.",
+          "competitive-title": "Рақобатдор фаёдлари",
+          "competitive-1": "Голос-биринчи ўзаро ўрнашув (RPA соҳасида ўзак)",
+          "competitive-2":
+            "Нол қуллиқ вақти гарав ўссифали RPA (ҳафтаси → дақиқа)",
+          "competitive-3": "Махаллий-биринчи шахсийлик (булут асосқалик йўқ)",
+          "competitive-4": "Кўп-тил сўзутан қуллиқидан (EN/RU/UZ)",
+          "business-model": "Бизнес-модель ва орзу ўратлари",
+          saas: "SaaS сўзутан",
+          "saas-desc":
+            "$500–$2000/ой ташкилот автоматизация ҳажми ва улғайтирилган қўллаб-қувватлашга асосан. SMB → Корхона учун кўп-қатлами режалари.",
+          "operator-service": "ИИ Оператор-ҳизмат сифатида",
+          "operator-desc":
+            "$5000–$50000/ой белгилаш агентлари мўавв бизнес жараёнларни назорат қилиши учун. Оқаш ишчи жараён учун туғилади.",
+          enterprise: "Корхона Лицензия",
+          "enterprise-desc":
+            "Махаллий йўнишу, белгили-белгили интеграция ва махсус соҳа ечимлари учун шахсий нарх.",
+          roadmap: "Фуқи Йўналтириш",
+          "mvp-launch": "MVP Ишчи",
+          "mvp-desc":
+            "Браузер-асоса агент голос назорати орқали. Клиент қўллаб-қувватлаш ишчи жараён қўлай.",
+          "multi-platform": "Кўп-платформа",
+          "multi-desc":
+            "Ишчи ўндан автоматизация (PyAutoGUI). Логистика ишчи жараён ўзкатор.",
+          "enterprise-ready": "Корхона учун тайор",
+          "enterprise-ready-desc":
+            "Махаллий йўнишу. Махсус интеграция. Қўяллан аналитика.",
+          universal: "Универсал автоматизация",
+          "universal-desc":
+            "Тайёр ишчи жараён бозори. Соҳа-махсус агентлар. API эко-систем.",
+          "cta-title": "Ўзинг ишчи жараённаларни ўзгартиришга тайорбу?",
+          "cta-desc":
+            "AURYN Марказий Осиёга голос автоматизацияни олиб келади. Мураккабчиси йўқ. Қуллиқи йўқ. Туфайли автоматизация.",
+          "schedule-call": "Сармояли звонок режалаш",
+          "join-beta": "Бета программаси орқали қўшилиш",
+        },
+      };
+
+      // Initialize on page load
+      window.addEventListener("DOMContentLoaded", () => {
+        const savedLang = localStorage.getItem("aurynLanguage") || "en";
+        document.querySelectorAll(".lang-btn").forEach((btn, idx) => {
+          const langs = ["en", "ru", "uz"];
+          if (langs[idx] === savedLang) {
+            btn.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

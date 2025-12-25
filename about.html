@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - AURYN</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #fff;
+        color: #000;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        cursor: pointer;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 40px;
+      }
+
+      nav a {
+        color: #000;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: opacity 0.3s;
+      }
+
+      nav a:hover {
+        opacity: 0.6;
+      }
+
+      .language-selector {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .lang-btn {
+        background: transparent;
+        border: 1px solid #e0e0e0;
+        padding: 6px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+        color: #666;
+        transition: all 0.3s;
+      }
+
+      .lang-btn.active {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      .lang-btn:hover {
+        border-color: #000;
+      }
+
+      .cta-btn {
+        background: #000;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 14px;
+        transition: opacity 0.3s;
+      }
+
+      .cta-btn:hover {
+        opacity: 0.8;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 100px 50px 50px;
+      }
+
+      h1 {
+        font-size: 48px;
+        margin-bottom: 24px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+        margin-top: 60px;
+      }
+
+      .about-text h2 {
+        font-size: 28px;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      .about-text p {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 40px;
+      }
+
+      .stat-card {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        padding: 24px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover {
+        border-color: #000;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .stat-number {
+        font-size: 36px;
+        color: #000;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .stat-label {
+        color: #666;
+        font-size: 14px;
+      }
+
+      .team-section {
+        margin-top: 100px;
+        padding-top: 60px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .team-section h2 {
+        font-size: 36px;
+        margin-bottom: 50px;
+        font-weight: 700;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+
+      .team-member {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        padding: 40px;
+        border-radius: 8px;
+        text-align: center;
+        transition: all 0.3s;
+      }
+
+      .team-member:hover {
+        border-color: #000;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .member-avatar {
+        width: 80px;
+        height: 80px;
+        background: #e0e0e0;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+      }
+
+      .team-member h3 {
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 18px;
+      }
+
+      .team-member p {
+        color: #666;
+        font-size: 14px;
+      }
+
+      footer {
+        background: #fff;
+        padding: 50px;
+        text-align: center;
+        border-top: 1px solid #e0e0e0;
+        margin-top: 100px;
+      }
+
+      footer p {
+        color: #666;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 80px 20px 50px;
+        }
+
+        h1 {
+          font-size: 32px;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          padding: 15px 20px;
+        }
+
+        nav ul {
+          gap: 15px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo" onclick="window.location.href='index.html'">AURYN</div>
+      <ul>
+        <li><a href="index.html" data-key="nav.home">Home</a></li>
+        <li><a href="features.html" data-key="nav.features">Features</a></li>
+        <li><a href="about.html" data-key="nav.about">About</a></li>
+        <li><a href="contact.html" data-key="nav.contact">Contact</a></li>
+      </ul>
+      <div style="display: flex; gap: 20px; align-items: center">
+        <div class="language-selector">
+          <button class="lang-btn active" onclick="switchLanguage('en')">
+            EN
+          </button>
+          <button class="lang-btn" onclick="switchLanguage('ru')">РУ</button>
+        </div>
+        <button
+          class="cta-btn"
+          onclick="window.location.href='contact.html'"
+          data-key="nav.getStarted"
+        >
+          Get Started
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h1 data-key="about.pageTitle">About AURYN</h1>
+
+      <div class="about-content">
+        <div class="about-text">
+          <h2 data-key="about.title">Revolutionizing Automation</h2>
+          <p data-key="about.description.0">
+            AURYN was born from a vision to make cutting-edge AI-powered
+            automation accessible to everyone. We believe that intelligent
+            workflow automation shouldn't be limited to massive corporations
+            with deep pockets.
+          </p>
+          <p data-key="about.description.1">
+            Our team of passionate engineers, researchers, and visionaries came
+            together to create a platform that empowers organizations to reclaim
+            time, reduce costs, and focus on what matters most.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Countries</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">2M+</div>
+            <div class="stat-label">Projects Created</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-section">
+        <h2>Meet Our Team</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="member-avatar">👨‍💼</div>
+            <h3>Alex Chen</h3>
+            <p>Founder & CEO</p>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar">👩‍💻</div>
+            <h3>Sarah Johnson</h3>
+            <p>Lead Designer</p>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar">👨‍🔬</div>
+            <h3>Marcus Williams</h3>
+            <p>CTO</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 AURYN. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </footer>
+
+    <script>
+      let translations = {};
+      let currentLanguage = localStorage.getItem("aurynLanguage") || "en";
+
+      // Load translations from JSON file
+      fetch("translations.json")
+        .then((response) => response.json())
+        .then((data) => {
+          translations = data;
+          // Apply saved language on page load
+          applyTranslations(currentLanguage);
+          document.querySelectorAll(".lang-btn").forEach((btn, idx) => {
+            const langs = ["en", "ru", "uz"];
+            if (langs[idx] === currentLanguage) {
+              btn.classList.add("active");
+            }
+          });
+        })
+        .catch((error) => console.error("Error loading translations:", error));
+
+      function applyTranslations(lang) {
+        document.querySelectorAll("[data-key]").forEach((element) => {
+          const keys = element.getAttribute("data-key").split(".");
+          let value = translations[lang];
+
+          for (let key of keys) {
+            if (value && typeof value === "object") {
+              value = value[key];
+            }
+          }
+
+          if (value) {
+            if (Array.isArray(value)) {
+              element.innerHTML = value
+                .map((item) => `<li>${item}</li>`)
+                .join("");
+            } else if (typeof value === "string") {
+              element.innerHTML = value;
+            }
+          }
+        });
+      }
+
+      function switchLanguage(lang) {
+        currentLanguage = lang;
+        localStorage.setItem("aurynLanguage", lang);
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        event.target.classList.add("active");
+
+        applyTranslations(lang);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const savedLang = localStorage.getItem("aurynLanguage") || "en";
+        document.querySelectorAll(".lang-btn").forEach((btn, idx) => {
+          const langs = ["en", "ru", "uz"];
+          if (langs[idx] === savedLang) {
+            btn.classList.add("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
